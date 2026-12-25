@@ -1,0 +1,12 @@
+# Godot generated files
+.godot/
+
+# Imported files
+.import/
+
+# Build exports
+builds/
+exports/
+
+# Temporary files
+*.tmp
