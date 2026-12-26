@@ -4,6 +4,7 @@ extends Node2D
 @export var textures: Array[Texture2D] = []
 @export var spawn_every := 1.6
 @export var speed := 250.0
+@export var sink := 40.0
 
 var time_left := 1.0
 
@@ -25,7 +26,7 @@ func spawn() -> void:
 	var half: float = obstacle.texture.get_height() * obstacle.sprite.scale.y * size / 2.0
 
 	if randf() < 0.5:
-		obstacle.position = Vector2(screen.x + 200.0, half)
+		obstacle.position = Vector2(screen.x + 200.0, half - sink * size)
 		obstacle.sprite.flip_v = true
 	else:
-		obstacle.position = Vector2(screen.x + 200.0, screen.y - half)
+		obstacle.position = Vector2(screen.x + 200.0, screen.y - half + sink * size)
