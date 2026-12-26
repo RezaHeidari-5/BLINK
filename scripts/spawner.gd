@@ -18,5 +18,14 @@ func spawn() -> void:
 	var obstacle := obstacle_scene.instantiate()
 	obstacle.texture = textures.pick_random()
 	obstacle.speed = speed
-	obstacle.position = Vector2(screen.x + 200.0, randf_range(80.0, screen.y - 80.0))
+	var size := randf_range(0.5, 1.5)
+	obstacle.scale = Vector2(size, size)
 	add_child(obstacle)
+
+	var half: float = obstacle.texture.get_height() * obstacle.sprite.scale.y * size / 2.0
+
+	if randf() < 0.5:
+		obstacle.position = Vector2(screen.x + 200.0, half)
+		obstacle.sprite.flip_v = true
+	else:
+		obstacle.position = Vector2(screen.x + 200.0, screen.y - half)
