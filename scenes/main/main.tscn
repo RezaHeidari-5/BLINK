@@ -25,5 +25,5 @@ obstacle_scene = ExtResource("3_ouso4")
 textures = Array[Texture2D]([ExtResource("4_blune"), ExtResource("5_th5th"), ExtResource("6_7smn1"), ExtResource("7_raeie"), ExtResource("8_hxu8e"), ExtResource("9_nvumn")])
 
 [node name="Player" parent="." unique_id=572895736 instance=ExtResource("2_k2fmo")]
-position = Vector2(566, 311)
+position = Vector2(314, 348)
 script = ExtResource("3_k2fmo")
