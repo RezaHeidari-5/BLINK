@@ -14,7 +14,8 @@ extends Node2D
 @export var acceleration := 30.0
 
 var start_speed = 0.0
-var edge := 0.0
+var last: Node2D
+var last_half := 0.0
 var gap := 0.0
 var on_top := false
 var big := false
@@ -22,13 +23,13 @@ var same_side := 0
 
 func _ready() -> void:
 	start_speed = speed
-	edge = get_viewport_rect().size.x
 
 func _process(delta: float) -> void:
 	speed = minf(speed + acceleration * delta, max_speed)
-	edge -= speed * delta
-	if edge + gap <= get_viewport_rect().size.x + 50.0:
-		spawn()
+	var limit := get_viewport_rect().size.x + 50.0
+	if is_instance_valid(last) and last.position.x + last_half + gap > limit:
+		return
+	spawn()
 
 func spawn() -> void:
 	var screen := get_viewport_rect().size
@@ -41,7 +42,9 @@ func spawn() -> void:
 	
 	var size := randf_range(1.1, 1.5) if big else randf_range(0.6, 0.9)
 	size = minf(size, (screen.y - opening) / maxf(height - sink, 0.1))
+	size = minf(size, 350.0 / width)
 	big = not big
+
 
 	width *= size
 	var y := (height / 2.0 - sink) * size
@@ -50,9 +53,11 @@ func spawn() -> void:
 
 	obstacle.texture = texture
 	obstacle.scale = Vector2(size, size)
-	obstacle.position = Vector2(edge + gap + width / 2.0, y)
+	obstacle.position = Vector2(screen.x + 50.0 + width / 2.0, y)
 	sprite.flip_v = on_top
 	add_child(obstacle)
+	last = obstacle
+	last_half = width / 2.0
 
 	plan_next()
 
