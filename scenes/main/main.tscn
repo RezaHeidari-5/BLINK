@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://w0ef80raf58w"]
 
 [ext_resource type="Texture2D" uid="uid://cgomf3j45hrw7" path="res://assets/backgrounds/backgrounds/33.png" id="1_iuonh"]
+[ext_resource type="Script" uid="uid://bh15pv2gfwspf" path="res://scripts/lightning.gd" id="2_7smn1"]
 [ext_resource type="PackedScene" uid="uid://buwxvbq0rss77" path="res://scenes/player/player.tscn" id="2_k2fmo"]
 [ext_resource type="Script" uid="uid://w46gl1fgoohs" path="res://scripts/spawner.gd" id="2_l3cfh"]
 [ext_resource type="Script" uid="uid://doiv66gdomux6" path="res://scripts/player.gd" id="3_k2fmo"]
 [ext_resource type="PackedScene" uid="uid://bpq6i1k774asp" path="res://scenes/obstacles/obstacle.tscn" id="3_ouso4"]
+[ext_resource type="Texture2D" uid="uid://dmjbsas3yxsx6" path="res://assets/effects/lightning-32px_strip9.png" id="3_raeie"]
 [ext_resource type="Texture2D" uid="uid://diisfs7knji4q" path="res://assets/obstacles/clean/07_column_clean.png" id="4_blune"]
 [ext_resource type="Texture2D" uid="uid://bqkkjb04uyosv" path="res://assets/obstacles/clean/08_column_cracked_clean.png" id="5_th5th"]
 [ext_resource type="Texture2D" uid="uid://qbp621hkvoyw" path="res://assets/obstacles/mossy/07_column_mossy.png" id="6_7smn1"]
@@ -20,6 +22,10 @@
 scale = Vector2(9.343065, 8.089887)
 texture = ExtResource("1_iuonh")
 centered = false
+
+[node name="Lightning" type="Node2D" parent="." unique_id=1068829027]
+script = ExtResource("2_7smn1")
+sheet = ExtResource("3_raeie")
 
 [node name="Spawner" type="Node2D" parent="." unique_id=592128339]
 script = ExtResource("2_l3cfh")
