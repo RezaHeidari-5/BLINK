@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://cvcnbgyk1nt6e" path="res://assets/obstacles/mossy/08_column_cracked_mossy.png" id="7_raeie"]
 [ext_resource type="Texture2D" uid="uid://gd06w3y28rcc" path="res://assets/obstacles/mossy/01_temple_arch_mossy.png" id="8_hxu8e"]
 [ext_resource type="Texture2D" uid="uid://c7dbahjn6sxrk" path="res://assets/obstacles/clean/01_temple_arch_clean.png" id="9_nvumn"]
+[ext_resource type="Script" uid="uid://dy7p3pfabgv30" path="res://scripts/rain.gd" id="12_blune"]
+[ext_resource type="Texture2D" uid="uid://b2kla4klev45a" path="res://assets/effects/rain-32px_strip16.png" id="13_th5th"]
 
 [node name="Main" type="Node2D" unique_id=396932376]
 
@@ -30,3 +32,8 @@ max_gap = 300.0
 [node name="Player" parent="." unique_id=572895736 instance=ExtResource("2_k2fmo")]
 position = Vector2(314, 348)
 script = ExtResource("3_k2fmo")
+
+[node name="Rain" type="Node2D" parent="." unique_id=602380836]
+modulate = Color(0.3529412, 0.41568628, 0.6, 1)
+script = ExtResource("12_blune")
+sheet = ExtResource("13_th5th")
