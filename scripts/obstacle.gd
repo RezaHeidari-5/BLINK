@@ -10,7 +10,7 @@ func _ready() -> void:
 	sprite.texture = texture
 
 	var box := RectangleShape2D.new()
-	box.size = texture.get_size() * sprite.scale * 0.7
+	box.size = texture.get_size() * sprite.scale * Vector2(0.8, 0.96)
 	shape.shape = box
 
 	body_entered.connect(_on_body_entered)
