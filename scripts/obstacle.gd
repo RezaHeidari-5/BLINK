@@ -1,7 +1,12 @@
 extends Area2D
 
-var speed := 250.0
+@export var splash_sheet: Texture2D
+@export var splash_count := 4
+@export var splash_fps := 14.0
+
 var texture: Texture2D
+var splashes: Array[Sprite2D] = []
+var time := 0.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var shape: CollisionShape2D = $CollisionShape2D
@@ -14,6 +19,40 @@ func _ready() -> void:
 	shape.shape = box
 
 	body_entered.connect(_on_body_entered)
+
+	if not sprite.flip_v and splash_sheet:
+		add_splash()
+
+func add_splash() -> void:
+	var image := texture.get_image()
+	if image.is_compressed():
+		image.decompress()
+
+	var width := texture.get_width() * sprite.scale.x
+
+	for i in splash_count:
+		var s := minf(randf_range(1.0, 2.5) / scale.x, width * 0.5 / 32.0)
+		var x := randf_range(-0.5, 0.5) * (width - 32.0 * s)
+
+		var column := int(x / sprite.scale.x + texture.get_width() / 2.0)
+		column = clampi(column, 0, image.get_width() - 1)
+
+		for row in image.get_height():
+			if image.get_pixel(column, row).a > 0.5:
+				var splash := Sprite2D.new()
+				splash.texture = splash_sheet
+				splash.hframes = 8
+				splash.offset.y = -16.0
+				splash.scale = Vector2(s, s)
+				splash.position = Vector2(x, (row - texture.get_height() / 2.0) * sprite.scale.y)
+				add_child(splash)
+				splashes.append(splash)
+				break
+
+func _process(delta: float) -> void:
+	time += delta
+	for i in splashes.size():
+		splashes[i].frame = (int(time * splash_fps) + i *3) % 8
 
 func _physics_process(delta: float) -> void:
 	position.x -= get_parent().speed * delta

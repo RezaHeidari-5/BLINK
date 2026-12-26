@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://5ej18w27rvo4" path="res://scripts/obstacle.gd" id="1_hof70"]
 [ext_resource type="Texture2D" uid="uid://cvcnbgyk1nt6e" path="res://assets/obstacles/mossy/08_column_cracked_mossy.png" id="2_fmab6"]
+[ext_resource type="Texture2D" uid="uid://bfr5tiiq7xfti" path="res://assets/effects/rain-splash-32px_strip8.png" id="2_ssuum"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmab6"]
 
 [node name="Obstacle" type="Area2D" unique_id=1046327158]
 script = ExtResource("1_hof70")
+splash_sheet = ExtResource("2_ssuum")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1598711956]
 modulate = Color(0.3529412, 0.41568628, 0.6, 1)
