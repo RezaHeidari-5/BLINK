@@ -10,7 +10,7 @@ func _ready() -> void:
 	sprite.texture = texture
 
 	var box := RectangleShape2D.new()
-	box.size = texture.get_size() * sprite.scale
+	box.size = texture.get_size() * sprite.scale * 0.7
 	shape.shape = box
 
 	body_entered.connect(_on_body_entered)
@@ -22,4 +22,3 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(_body: Node2D) -> void:
 	get_tree().reload_current_scene.call_deferred()
-	print("BITCH HIT IT")
