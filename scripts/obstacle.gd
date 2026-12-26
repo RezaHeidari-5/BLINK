@@ -16,7 +16,7 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 func _physics_process(delta: float) -> void:
-	position.x -= speed * delta
+	position.x -= get_parent().speed * delta
 	if position.x < -300.0:
 		queue_free()
 

@@ -2,31 +2,67 @@ extends Node2D
 
 @export var obstacle_scene: PackedScene
 @export var textures: Array[Texture2D] = []
-@export var spawn_every := 1.6
-@export var speed := 250.0
 @export var sink := 40.0
+@export var opening := 220.0
 
-var time_left := 1.0
+@export var min_gap_same := 80.0
+@export var min_gap_opposit := 300.0
+@export var max_gap := 450.0
+
+@export var speed := 250.0
+@export var max_speed := 400.0
+@export var acceleration := 30.0
+
+var start_speed = 0.0
+var edge := 0.0
+var gap := 0.0
+var on_top := false
+var big := false
+var same_side := 0
+
+func _ready() -> void:
+	start_speed = speed
+	edge = get_viewport_rect().size.x
 
 func _process(delta: float) -> void:
-	time_left -= delta
-	if time_left <= 0.0:
+	speed = minf(speed + acceleration * delta, max_speed)
+	edge -= speed * delta
+	if edge + gap <= get_viewport_rect().size.x + 50.0:
 		spawn()
-		time_left = spawn_every
 
 func spawn() -> void:
 	var screen := get_viewport_rect().size
 	var obstacle := obstacle_scene.instantiate()
-	obstacle.texture = textures.pick_random()
-	obstacle.speed = speed
-	var size := randf_range(0.5, 1.5)
+	var sprite: Sprite2D = obstacle.get_node("Sprite2D")
+	var texture: Texture2D = textures.pick_random()
+
+	var width := texture.get_width() * sprite.scale.x
+	var height := texture.get_height() * sprite.scale.y
+	
+	var size := randf_range(1.1, 1.5) if big else randf_range(0.6, 0.9)
+	size = minf(size, (screen.y - opening) / maxf(height - sink, 0.1))
+	big = not big
+
+	width *= size
+	var y := (height / 2.0 - sink) * size
+	if not on_top:
+		y = screen.y - y
+
+	obstacle.texture = texture
 	obstacle.scale = Vector2(size, size)
+	obstacle.position = Vector2(edge + gap + width / 2.0, y)
+	sprite.flip_v = on_top
 	add_child(obstacle)
 
-	var half: float = obstacle.texture.get_height() * obstacle.sprite.scale.y * size / 2.0
+	plan_next()
 
-	if randf() < 0.5:
-		obstacle.position = Vector2(screen.x + 200.0, half - sink * size)
-		obstacle.sprite.flip_v = true
+func plan_next() -> void:
+	var switch_side := randf() < 0.6 or same_side >= 2
+
+	if switch_side:
+		on_top = not on_top
+		same_side = 0
+		gap = randf_range(min_gap_opposit, max_gap) * speed / start_speed
 	else:
-		obstacle.position = Vector2(screen.x + 200.0, screen.y - half + sink * size)
+		same_side += 1
+		gap = randf_range(min_gap_same, max_gap * 0.6)
