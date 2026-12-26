@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-@export var speed := 300.0
+@export var speed := 600.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D 
 
