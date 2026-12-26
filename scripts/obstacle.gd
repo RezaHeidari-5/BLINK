@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var splash_sheet: Texture2D
-@export var coverage := 0.9
+@export var coverage := 2
 @export var splash_fps := 14.0
 
 var texture: Texture2D
@@ -32,10 +32,10 @@ func add_splash() -> void:
 
 	var screen_width := width * scale.x
 
-	var biggest := clampf(screen_width / 100.0, 1.2, 3.0)
-	var base := randf_range(1.0, biggest)
+	var biggest := clampf(screen_width / 70.0, 2.5, 4.0)
+	var base := randf_range(2.0, biggest)
 
-	var count := clampi(roundi(screen_width * coverage / (32.0 * base)), 1, 8)
+	var count := clampi(roundi(screen_width * coverage / (32.0 * base)), 3, 16)
 
 	for i in count:
 		var s := minf(base * randf_range(0.8, 1.2) / scale.x, width * 0.5 / 32.0)
