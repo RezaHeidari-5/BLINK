@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://3qomfx3nibo7"
-path="res://.godot/imported/distant_thunder.wav-6f5f08ff06e490478337af59034bb6b4.sample"
+path="res://.godot/imported/distant_thunder.wav-bad06bcb135786ce0ce63c20759d2888.sample"
 
 [deps]
 
-source_file="res://assets/audio/sfx/distant_thunder.wav"
-dest_files=["res://.godot/imported/distant_thunder.wav-6f5f08ff06e490478337af59034bb6b4.sample"]
+source_file="res://assets/audio/distant_thunder.wav"
+dest_files=["res://.godot/imported/distant_thunder.wav-bad06bcb135786ce0ce63c20759d2888.sample"]
 
 [params]
 

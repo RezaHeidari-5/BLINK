@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://clus64u035kek"
-path="res://.godot/imported/light_rain.wav-632a61c364b6f83e1f7e5008f3fbdcc6.sample"
+path="res://.godot/imported/light_rain.wav-c2b6815cf818ba9b543b913bc2a70ba6.sample"
 
 [deps]
 
-source_file="res://assets/audio/sfx/light_rain.wav"
-dest_files=["res://.godot/imported/light_rain.wav-632a61c364b6f83e1f7e5008f3fbdcc6.sample"]
+source_file="res://assets/audio/light_rain.wav"
+dest_files=["res://.godot/imported/light_rain.wav-c2b6815cf818ba9b543b913bc2a70ba6.sample"]
 
 [params]
 

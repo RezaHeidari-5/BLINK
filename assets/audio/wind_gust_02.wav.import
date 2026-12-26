@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://doumabbvn02vu"
-path="res://.godot/imported/wind_gust_02.wav-8a1b2c7d5e24bb74c580c03975026749.sample"
+path="res://.godot/imported/wind_gust_02.wav-26879a670183341aa6143b0f17c06b88.sample"
 
 [deps]
 
-source_file="res://assets/audio/sfx/wind_gust_02.wav"
-dest_files=["res://.godot/imported/wind_gust_02.wav-8a1b2c7d5e24bb74c580c03975026749.sample"]
+source_file="res://assets/audio/wind_gust_02.wav"
+dest_files=["res://.godot/imported/wind_gust_02.wav-26879a670183341aa6143b0f17c06b88.sample"]
 
 [params]
 

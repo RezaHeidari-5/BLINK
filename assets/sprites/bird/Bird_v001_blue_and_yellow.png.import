@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://18xkqtebcr3j"
-path="res://.godot/imported/Bird_v001_blue_and_yellow.png-600763e943e69de6eda28c52be4b8860.ctex"
+path="res://.godot/imported/Bird_v001_blue_and_yellow.png-0a330629b51161596e6675a3dbcfe823.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/Bird_v001_blue_and_yellow.png"
-dest_files=["res://.godot/imported/Bird_v001_blue_and_yellow.png-600763e943e69de6eda28c52be4b8860.ctex"]
+source_file="res://assets/sprites/bird/Bird_v001_blue_and_yellow.png"
+dest_files=["res://.godot/imported/Bird_v001_blue_and_yellow.png-0a330629b51161596e6675a3dbcfe823.ctex"]
 
 [params]
 

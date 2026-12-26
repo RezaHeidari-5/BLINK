@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://8kfphgggbb3p"
-path="res://.godot/imported/thunderstorm_01.wav-78da5d3b3ab187acd3114173aca0cec7.sample"
+path="res://.godot/imported/thunderstorm_01.wav-147510cefc985ed5a017200b0b9e705f.sample"
 
 [deps]
 
-source_file="res://assets/audio/sfx/thunderstorm_01.wav"
-dest_files=["res://.godot/imported/thunderstorm_01.wav-78da5d3b3ab187acd3114173aca0cec7.sample"]
+source_file="res://assets/audio/thunderstorm_01.wav"
+dest_files=["res://.godot/imported/thunderstorm_01.wav-147510cefc985ed5a017200b0b9e705f.sample"]
 
 [params]
 

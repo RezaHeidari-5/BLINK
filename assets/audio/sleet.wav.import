@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://b5kj50i61janv"
-path="res://.godot/imported/drizzle.wav-d4109dcca18f050f7102668e4a284003.sample"
+uid="uid://nebb0cepwf7m"
+path="res://.godot/imported/sleet.wav-880c15d8f4371d4c7fa3e3bc7c8c7e1e.sample"
 
 [deps]
 
-source_file="res://assets/audio/sfx/drizzle.wav"
-dest_files=["res://.godot/imported/drizzle.wav-d4109dcca18f050f7102668e4a284003.sample"]
+source_file="res://assets/audio/sleet.wav"
+dest_files=["res://.godot/imported/sleet.wav-880c15d8f4371d4c7fa3e3bc7c8c7e1e.sample"]
 
 [params]
 
