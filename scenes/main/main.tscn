@@ -4,6 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://buwxvbq0rss77" path="res://scenes/player/player.tscn" id="2_k2fmo"]
 [ext_resource type="Script" uid="uid://w46gl1fgoohs" path="res://scripts/spawner.gd" id="2_l3cfh"]
 [ext_resource type="Script" uid="uid://doiv66gdomux6" path="res://scripts/player.gd" id="3_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://bpq6i1k774asp" path="res://scenes/obstacles/obstacle.tscn" id="3_ouso4"]
+[ext_resource type="Texture2D" uid="uid://diisfs7knji4q" path="res://assets/obstacles/clean/07_column_clean.png" id="4_blune"]
+[ext_resource type="Texture2D" uid="uid://bqkkjb04uyosv" path="res://assets/obstacles/clean/08_column_cracked_clean.png" id="5_th5th"]
+[ext_resource type="Texture2D" uid="uid://qbp621hkvoyw" path="res://assets/obstacles/mossy/07_column_mossy.png" id="6_7smn1"]
+[ext_resource type="Texture2D" uid="uid://cvcnbgyk1nt6e" path="res://assets/obstacles/mossy/08_column_cracked_mossy.png" id="7_raeie"]
+[ext_resource type="Texture2D" uid="uid://gd06w3y28rcc" path="res://assets/obstacles/mossy/01_temple_arch_mossy.png" id="8_hxu8e"]
+[ext_resource type="Texture2D" uid="uid://c7dbahjn6sxrk" path="res://assets/obstacles/clean/01_temple_arch_clean.png" id="9_nvumn"]
 
 [node name="Main" type="Node2D" unique_id=396932376]
 
@@ -14,6 +21,8 @@ centered = false
 
 [node name="Spawner" type="Node2D" parent="." unique_id=592128339]
 script = ExtResource("2_l3cfh")
+obstacle_scene = ExtResource("3_ouso4")
+textures = Array[Texture2D]([ExtResource("4_blune"), ExtResource("5_th5th"), ExtResource("6_7smn1"), ExtResource("7_raeie"), ExtResource("8_hxu8e"), ExtResource("9_nvumn")])
 
 [node name="Player" parent="." unique_id=572895736 instance=ExtResource("2_k2fmo")]
 position = Vector2(566, 311)
