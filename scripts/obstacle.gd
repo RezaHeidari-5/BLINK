@@ -117,9 +117,14 @@ func crumble() -> void:
 		var piece = Sprite2D.new()
 		piece.texture = tex
 		piece.scale = Vector2(k,k)
-		piece.flip_v = false
+		var falls := ruins.size() == 2
+		piece.flip_v = sprite.flip_v and not falls
 		var floor_y: float = (get_viewport_rect().size.y - position.y) / scale.y
 		var y: float = floor_y + get_parent().sink - ruin_lift - tex.get_height() * k / 2.0
+
+		if sprite.flip_v and not falls:
+			y = -(full_size.y / 2.0 - ruin_lift - tex.get_height() * k / 2.0)
+
 		piece.position = Vector2(left + widths[i] / 2.0, y)
 		add_child(piece)
 
@@ -129,7 +134,7 @@ func crumble() -> void:
 		box.position = piece.position
 		add_child(box)
 
-		if splash_sheet:
+		if splash_sheet and not piece.flip_v:
 			add_splashes(tex, k, piece.position)
 		
 		left += widths[i]
