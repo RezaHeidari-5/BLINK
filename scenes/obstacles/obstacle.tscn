@@ -3,12 +3,16 @@
 [ext_resource type="Script" uid="uid://5ej18w27rvo4" path="res://scripts/obstacle.gd" id="1_hof70"]
 [ext_resource type="Texture2D" uid="uid://cvcnbgyk1nt6e" path="res://assets/obstacles/mossy/08_column_cracked_mossy.png" id="2_fmab6"]
 [ext_resource type="Texture2D" uid="uid://bfr5tiiq7xfti" path="res://assets/effects/rain-splash-32px_strip8.png" id="2_ssuum"]
+[ext_resource type="AudioStream" uid="uid://b0h6d4g4dhrny" path="res://assets/audio/rubble 1.wav" id="3_tn53l"]
+[ext_resource type="AudioStream" uid="uid://birtipof7ep32" path="res://assets/audio/rubble 2.wav" id="4_tiqip"]
+[ext_resource type="AudioStream" uid="uid://bavvslwybyce0" path="res://assets/audio/rubble 3.wav" id="5_monlv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fmab6"]
 
 [node name="Obstacle" type="Area2D" unique_id=1046327158]
 script = ExtResource("1_hof70")
 splash_sheet = ExtResource("2_ssuum")
+rubble_sounds = Array[AudioStream]([ExtResource("3_tn53l"), ExtResource("4_tiqip"), ExtResource("5_monlv")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1598711956]
 scale = Vector2(5, 5)

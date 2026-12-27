@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://c2ih56imhh0ch"
-path="res://.godot/imported/heavy_rain.wav-a8756a26f7f4bc363e65f4ed437278c3.sample"
+uid="uid://ofq30uqvgi1v"
+path="res://.godot/imported/bolt 4.wav-96a64f4e6a6d952d648c472bef98bf1d.sample"
 
 [deps]
 
-source_file="res://assets/audio/heavy_rain.wav"
-dest_files=["res://.godot/imported/heavy_rain.wav-a8756a26f7f4bc363e65f4ed437278c3.sample"]
+source_file="res://assets/audio/bolt 4.wav"
+dest_files=["res://.godot/imported/bolt 4.wav-96a64f4e6a6d952d648c472bef98bf1d.sample"]
 
 [params]
 

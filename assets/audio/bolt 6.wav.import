@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://nebb0cepwf7m"
-path="res://.godot/imported/sleet.wav-880c15d8f4371d4c7fa3e3bc7c8c7e1e.sample"
+uid="uid://bbrq2lvc71x15"
+path="res://.godot/imported/bolt 6.wav-401749e80c9b1bb383895153b5f78f41.sample"
 
 [deps]
 
-source_file="res://assets/audio/sleet.wav"
-dest_files=["res://.godot/imported/sleet.wav-880c15d8f4371d4c7fa3e3bc7c8c7e1e.sample"]
+source_file="res://assets/audio/bolt 6.wav"
+dest_files=["res://.godot/imported/bolt 6.wav-401749e80c9b1bb383895153b5f78f41.sample"]
 
 [params]
 

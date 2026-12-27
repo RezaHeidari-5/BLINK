@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://ykyff3so1g02"
-path="res://.godot/imported/blizzard.wav-8361953ce2830f411d3619512be3c36a.sample"
+uid="uid://cvh1jepv8e8um"
+path="res://.godot/imported/bolt 1.wav-02aa32b491fd417eeae44b6540a788f7.sample"
 
 [deps]
 
-source_file="res://assets/audio/blizzard.wav"
-dest_files=["res://.godot/imported/blizzard.wav-8361953ce2830f411d3619512be3c36a.sample"]
+source_file="res://assets/audio/bolt 1.wav"
+dest_files=["res://.godot/imported/bolt 1.wav-02aa32b491fd417eeae44b6540a788f7.sample"]
 
 [params]
 

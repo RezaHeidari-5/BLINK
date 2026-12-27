@@ -15,6 +15,8 @@ var time := 0.0
 var ruins: Array = []
 var ruined := false
 
+@export var rubble_sounds: Array[AudioStream] = []
+
 func _ready() -> void:
 	add_to_group("obstacles")
 
@@ -84,11 +86,18 @@ func crumble() -> void:
 		return
 	ruined = true
 
+	if not rubble_sounds.is_empty():
+		var sound := AudioStreamPlayer.new()
+		sound.stream = rubble_sounds.pick_random()
+		sound.finished.connect(sound.queue_free)
+		add_child(sound)
+		sound.play()
+
 	var full_size := texture.get_size() * sprite.scale
 	var widths := [full_size.x]
 
 	if ruins.size() == 2:
-		var total := full_size * randf_range(0.85, 1.0)
+		var total := full_size.x * randf_range(0.85, 1.0)
 		var first := total * randf_range(0.35, 0.65)
 		widths = [first, total - first]
 		ruins.shuffle()

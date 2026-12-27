@@ -72,6 +72,7 @@ func strike() -> void:
 	if not thunder.is_empty():
 		var sound := AudioStreamPlayer.new()
 		sound.stream = thunder.pick_random()
+		sound.volume_db = 0.0 if close else -12.0
 		sound.finished.connect(sound.queue_free)
 		add_child(sound)
 		sound.play()

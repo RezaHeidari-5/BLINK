@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dmjxsbbc5bnnj"
+path="res://.godot/imported/bolt 5.mp3-9ca6952ad38e215f94136e4001d172db.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/bolt 5.mp3"
+dest_files=["res://.godot/imported/bolt 5.mp3-9ca6952ad38e215f94136e4001d172db.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

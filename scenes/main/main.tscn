@@ -7,11 +7,17 @@
 [ext_resource type="Script" uid="uid://doiv66gdomux6" path="res://scripts/player.gd" id="3_k2fmo"]
 [ext_resource type="PackedScene" uid="uid://bpq6i1k774asp" path="res://scenes/obstacles/obstacle.tscn" id="3_ouso4"]
 [ext_resource type="Texture2D" uid="uid://dmjbsas3yxsx6" path="res://assets/effects/lightning-32px_strip9.png" id="3_raeie"]
+[ext_resource type="AudioStream" uid="uid://cvh1jepv8e8um" path="res://assets/audio/bolt 1.wav" id="4_6llfj"]
 [ext_resource type="Texture2D" uid="uid://diisfs7knji4q" path="res://assets/obstacles/clean/07_column_clean.png" id="4_blune"]
+[ext_resource type="AudioStream" uid="uid://betg7k5lt75cy" path="res://assets/audio/bolt 2.wav" id="5_0bhws"]
 [ext_resource type="Texture2D" uid="uid://bqkkjb04uyosv" path="res://assets/obstacles/clean/08_column_cracked_clean.png" id="5_th5th"]
 [ext_resource type="Texture2D" uid="uid://qbp621hkvoyw" path="res://assets/obstacles/mossy/07_column_mossy.png" id="6_7smn1"]
+[ext_resource type="AudioStream" uid="uid://gsml2rmnbwvt" path="res://assets/audio/bolt 3.wav" id="6_62atk"]
+[ext_resource type="AudioStream" uid="uid://ofq30uqvgi1v" path="res://assets/audio/bolt 4.wav" id="7_i7in8"]
 [ext_resource type="Texture2D" uid="uid://cvcnbgyk1nt6e" path="res://assets/obstacles/mossy/08_column_cracked_mossy.png" id="7_raeie"]
+[ext_resource type="AudioStream" uid="uid://dmjxsbbc5bnnj" path="res://assets/audio/bolt 5.mp3" id="8_gkmcc"]
 [ext_resource type="Texture2D" uid="uid://gd06w3y28rcc" path="res://assets/obstacles/mossy/01_temple_arch_mossy.png" id="8_hxu8e"]
+[ext_resource type="AudioStream" uid="uid://bbrq2lvc71x15" path="res://assets/audio/bolt 6.wav" id="9_7nlll"]
 [ext_resource type="Texture2D" uid="uid://c7dbahjn6sxrk" path="res://assets/obstacles/clean/01_temple_arch_clean.png" id="9_nvumn"]
 [ext_resource type="Script" uid="uid://dy7p3pfabgv30" path="res://scripts/rain.gd" id="12_blune"]
 [ext_resource type="Texture2D" uid="uid://cxvons1lh8w5u" path="res://assets/obstacles/clean/06_rubble_clean.png" id="12_nvumn"]
@@ -20,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://b7815xefut42m" path="res://assets/obstacles/mossy/06_rubble_mossy.png" id="14_r4lks"]
 [ext_resource type="Texture2D" uid="uid://36i6kcaa7hiq" path="res://assets/obstacles/mossy/09_column_stump_broken_mossy.png" id="15_pg34l"]
 [ext_resource type="Texture2D" uid="uid://cot6uo8gvn7kg" path="res://assets/obstacles/mossy/10_column_fallen_mossy.png" id="16_m4h2d"]
+[ext_resource type="AudioStream" uid="uid://dk582u1igxtma" path="res://assets/audio/rain.wav" id="27_0bhws"]
 
 [node name="Main" type="Node2D" unique_id=396932376]
 
@@ -34,6 +41,7 @@ centered = false
 [node name="Lightning" type="Node2D" parent="." unique_id=1068829027 node_paths=PackedStringArray("night")]
 script = ExtResource("2_7smn1")
 sheet = ExtResource("3_raeie")
+thunder = Array[AudioStream]([ExtResource("4_6llfj"), ExtResource("5_0bhws"), ExtResource("6_62atk"), ExtResource("7_i7in8"), ExtResource("8_gkmcc"), ExtResource("9_7nlll")])
 night = NodePath("../Night")
 
 [node name="Spawner" type="Node2D" parent="." unique_id=592128339]
@@ -61,3 +69,8 @@ script = ExtResource("3_k2fmo")
 [node name="Rain" type="Node2D" parent="." unique_id=602380836]
 script = ExtResource("12_blune")
 sheet = ExtResource("13_th5th")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=905816834]
+stream = ExtResource("27_0bhws")
+volume_db = -8.0
+autoplay = true
