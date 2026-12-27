@@ -27,14 +27,14 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 	if not sprite.flip_v and splash_sheet:
-		add_splash()
+		add_splashes(texture, sprite.scale.x, Vector2.ZERO)
 
-func add_splash() -> void:
-	var image := texture.get_image()
+func add_splashes(tex: Texture2D, k: float, center: Vector2) -> void:
+	var image := tex.get_image()
 	if image.is_compressed():
 		image.decompress()
 
-	var width := texture.get_width() * sprite.scale.x
+	var width := tex.get_width() * k
 
 	var screen_width := width * scale.x
 
@@ -47,7 +47,7 @@ func add_splash() -> void:
 		var s := minf(base * randf_range(0.8, 1.2) / scale.x, width * 0.5 / 32.0)
 		var x := randf_range(-0.5, 0.5) * (width - 32.0 * s)
 
-		var column := int(x / sprite.scale.x + texture.get_width() / 2.0)
+		var column := int(x / k + texture.get_width() / 2.0)
 		column = clampi(column, 0, image.get_width() - 1)
 
 		for row in image.get_height():
@@ -57,7 +57,8 @@ func add_splash() -> void:
 				splash.hframes = 8
 				splash.offset.y = -9.0
 				splash.scale = Vector2(s, s)
-				splash.position = Vector2(x, (row - texture.get_height() / 2.0) * sprite.scale.y)
+				var top: float = (row - tex.get_height() / 2.0) * k
+				splash.position = center + Vector2(x, top)
 				add_child(splash)
 				splashes.append(splash)
 				break
@@ -83,17 +84,43 @@ func crumble() -> void:
 		return
 	ruined = true
 
-	var old_height := texture.get_height()
-	texture = ruins.pick_random()
-	sprite.texture = texture
+	var full_size := texture.get_size() * sprite.scale
+	var widths := [full_size.x]
 
-	var move := ((old_height - texture.get_height()) * sprite.scale.y / 2.0 - ruin_lift) * scale.y
-	position.y += -move if sprite.flip_v else move
+	if ruins.size() == 2:
+		var total := full_size * randf_range(0.85, 1.0)
+		var first := total * randf_range(0.35, 0.65)
+		widths = [first, total - first]
+		ruins.shuffle()
 
-	shape.shape.size = texture.get_size() * sprite.scale * Vector2(0.8, 0.96)
-
+	sprite.hide()
+	shape.set_deferred("disabled", true)
 	for splash in splashes:
 		splash.queue_free()
 	splashes.clear()
-	if not sprite.flip_v and splash_sheet:
-		add_splash()
+
+	var left: float = -(full_size.x if ruins.size() == 1 else widths[0] + widths[1]) / 2.0
+	var side := -1.0 if sprite.flip_v else 1.0
+
+	for i in ruins.size():
+		var tex: Texture2D = ruins[i]
+		var k: float = widths[i] / tex.get_width()
+
+		var piece = Sprite2D.new()
+		piece.texture = tex
+		piece.scale = Vector2(k,k)
+		piece.flip_v = sprite.flip_v
+		var y: float = full_size.y / 2.0 - ruin_lift - tex.get_height() * k / 2.0
+		piece.position = Vector2(left + widths[i] / 2.0, side * y)
+		add_child(piece)
+
+		var box := CollisionShape2D.new()
+		box.shape = RectangleShape2D.new()
+		box.shape.size = tex.get_size() * k * Vector2(0.8, 0.96)
+		box.position = piece.position
+		add_child(box)
+
+		if not sprite.flip_v and splash_sheet:
+			add_splashes(tex, k, piece.position)
+		
+		left += widths[i]

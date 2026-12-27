@@ -59,7 +59,9 @@ func spawn() -> void:
 	obstacle.position = Vector2(screen.x + 50.0 + width / 2.0, y)
 	sprite.flip_v = on_top
 
-	obstacle.ruins = [ruins_a.get(texture), ruins_b.get(texture)].filter(func(t): return t != null)
+	obstacle.ruins = [ruins_a.get(texture), ruins_b.get(texture)].filter(
+		func(t): return t != null
+	)
 
 	add_child(obstacle)
 	last = obstacle
