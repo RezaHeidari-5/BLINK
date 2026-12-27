@@ -6,8 +6,14 @@ extends Node2D
 @export var max_wait := 7.0
 @export var close_chance := 0.3
 
+@export var night: CanvasModulate
+@export var night_color := Color("5a6a99")
+
 var time_left := 2.0
-var flash := 0.011
+var flash := 0.0
+
+func _ready() -> void:
+	night.color = night_color
 
 func _process(delta: float) -> void:
 	time_left -= delta
@@ -42,10 +48,24 @@ func strike() -> void:
 		bolt.position = Vector2(randf() * screen.x, half + randf_range(0.0, screen.y * 0.2))
 		bolt.modulate.a = remap(s, full * 0.15, full * 0.7, 0.4, 0.9)
 
+	var mat := CanvasItemMaterial.new()
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	bolt.material = mat
+
 	add_child(bolt)
 
 	var tween := bolt.create_tween()
 	tween.tween_property(bolt, "frame", 8, 0.45).from(0)
 	tween.tween_callback(bolt.queue_free)
 
-	flash = 0.5 if close else 0.25
+	if close:
+		daylight()
+	else:
+		flash = 0.15
+
+func daylight() -> void:
+	var tween := create_tween()
+	for i in 2:
+		tween.tween_property(night, "color", Color.WHITE, 0.04)
+		tween.tween_interval(0.45 if i == 0 else 0.06)
+		tween.tween_property(night, "color", night_color, 0.1)

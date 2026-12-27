@@ -18,14 +18,18 @@
 
 [node name="Main" type="Node2D" unique_id=396932376]
 
+[node name="Night" type="CanvasModulate" parent="." unique_id=322987529]
+color = Color(0.3529412, 0.41568628, 0.6, 1)
+
 [node name="Background" type="Sprite2D" parent="." unique_id=477371522]
 scale = Vector2(9.343065, 8.089887)
 texture = ExtResource("1_iuonh")
 centered = false
 
-[node name="Lightning" type="Node2D" parent="." unique_id=1068829027]
+[node name="Lightning" type="Node2D" parent="." unique_id=1068829027 node_paths=PackedStringArray("night")]
 script = ExtResource("2_7smn1")
 sheet = ExtResource("3_raeie")
+night = NodePath("../Night")
 
 [node name="Spawner" type="Node2D" parent="." unique_id=592128339]
 script = ExtResource("2_l3cfh")
@@ -40,6 +44,5 @@ position = Vector2(314, 348)
 script = ExtResource("3_k2fmo")
 
 [node name="Rain" type="Node2D" parent="." unique_id=602380836]
-modulate = Color(0.3529412, 0.41568628, 0.6, 1)
 script = ExtResource("12_blune")
 sheet = ExtResource("13_th5th")
