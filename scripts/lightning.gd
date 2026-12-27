@@ -69,6 +69,13 @@ func strike() -> void:
 	else:
 		flash = 0.15
 
+	if not thunder.is_empty():
+		var sound := AudioStreamPlayer.new()
+		sound.stream = thunder.pick_random()
+		sound.finished.connect(sound.queue_free)
+		add_child(sound)
+		sound.play()
+
 func daylight() -> void:
 	var tween := create_tween()
 	for i in 2:
