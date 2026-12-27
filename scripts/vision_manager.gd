@@ -5,48 +5,43 @@ extends Node
 @export var blue_bar: Texture2D
 @export var red_bar: Texture2D
 
-@export var decay_per_second := 80.0
-@export var blink_time := 0.35
-@export var forced_blink_time := 1.5
-@export var cooldown_time := 1.0
+@export var fill_per_second := 4.0
+@export var drain_per_second := 30.0
+@export var forced_drain := 25.0
+@export var shake := 4.0
 
-var vision := 100.0
-var cooldown := 0.0
-var blinking := false
+var water := 0.0
+var forced := false
+var eyelid := 0.0
+var home := Vector2.ZERO
 
 func _ready() -> void:
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_set_eyelid(0.0)
+	home = bar.position
 
 func _process(delta: float) -> void:
-	cooldown = max(cooldown - delta, 0.0)
+	var closed := forced or Input.is_action_pressed("blink")
 
-	if not blinking:
-		vision = max(vision - decay_per_second * delta, 0.0)
-		if vision <= 0.0:
-			blink(forced_blink_time)
+	if forced:
+		water -= forced_drain * delta
+	elif closed:
+		water -= drain_per_second * delta
+	else:
+		water += fill_per_second * delta
+	water = clampf(water, 0.0, 100.0)
 
-	bar.value = vision
-	bar.texture_progress = red_bar if vision < 30.0 else blue_bar
-	overlay.material.set_shader_parameter("dirt", 1.0 - vision / 100.0)
+	if water >= 100.0:
+		forced = true
+	elif water <= 0.0:
+		forced = false
+	
+	eyelid = move_toward(eyelid, 1.0 if closed else 0.0, delta * 10.0)
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("blink") and not blinking and cooldown == 0.0:
-		blink(blink_time)
+	bar.value = water
+	bar.texture_progress = red_bar if forced else blue_bar
+	var offset := Vector2(randf_range(-shake, shake), randf_range(-shake, shake))
+	bar.position = home + (offset if forced else Vector2.ZERO)
 
-func blink(shut_time: float) -> void:
-	blinking = true
-
-	var tween := create_tween()
-	tween.tween_method(_set_eyelid, 0.0, 1.0, 0.08)
-	tween.tween_interval(shut_time)
-	tween.tween_callback(func(): vision = 100.0)
-	tween.tween_method(_set_eyelid, 1.0, 0.0, 0.12)
-	await tween.finished
-
-	cooldown = cooldown_time
-	blinking = false
-
-func _set_eyelid(amount: float) -> void:
-	overlay.material.set_shader_parameter("eyelid", amount)
+	overlay.material.set_shader_parameter("water", water / 100.0)
+	overlay.material.set_shader_parameter("eyelid", eyelid)
