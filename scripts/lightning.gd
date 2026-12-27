@@ -4,17 +4,11 @@ extends Node2D
 @export var thunder: Array[AudioStream] = []
 @export var min_wait := 2.0
 @export var max_wait := 7.0
-@export var front_chance := 0.3
+@export var close_chance := 0.3
 
 var time_left := 2.0
-var flash := 0.0
+var flash := 0.011
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	time_left -= delta
 	if time_left <= 0.0:
@@ -33,15 +27,25 @@ func strike() -> void:
 	bolt.texture = sheet
 	bolt.hframes = 9
 
-	var s:= randf_range(7.0, 14.0)
+	var full := screen.y / sheet.get_height()
+	var close := randf() < close_chance
+	var s:= full if close else randf_range(full * 0.5, full * 0.7)
+
 	bolt.scale = Vector2(s, s)
-	bolt.position = Vector2(randf() * screen.x, randf_range(0.0, screen.y * 0.5))
 	bolt.flip_h = randf() < 0.5
-	bolt.z_index = 2 if randf() < front_chance else 0
+
+	if close:
+		bolt.position = Vector2(randf() * screen.x, screen.y / 2.0)
+		bolt.z_index = 3
+	else:
+		var half := sheet.get_height() * s / 2.0
+		bolt.position = Vector2(randf() * screen.x, half + randf_range(0.0, screen.y * 0.2))
+		bolt.modulate.a = remap(s, full * 0.15, full * 0.7, 0.4, 0.9)
+
 	add_child(bolt)
 
 	var tween := bolt.create_tween()
 	tween.tween_property(bolt, "frame", 8, 0.45).from(0)
 	tween.tween_callback(bolt.queue_free)
 
-	flash = 0.35
+	flash = 0.5 if close else 0.25
