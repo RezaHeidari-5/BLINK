@@ -9,6 +9,8 @@ extends Node2D
 @export var night: CanvasModulate
 @export var night_color := Color("5a6a99")
 
+@export var hit_width := 60.0
+
 var time_left := 2.0
 var flash := 0.0
 
@@ -60,6 +62,10 @@ func strike() -> void:
 
 	if close:
 		daylight()
+
+		for obstacle in get_tree().get_nodes_in_group("obstacles"):
+			if absf(obstacle.position.x - bolt.position.x) < obstacle.half_width() + hit_width:
+				obstacle.crumble()
 	else:
 		flash = 0.15
 

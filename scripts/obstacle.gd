@@ -11,7 +11,13 @@ var time := 0.0
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var shape: CollisionShape2D = $CollisionShape2D
 
+@export var ruin_lift := 20.0
+var ruins: Array = []
+var ruined := false
+
 func _ready() -> void:
+	add_to_group("obstacles")
+
 	sprite.texture = texture
 
 	var box := RectangleShape2D.new()
@@ -68,3 +74,26 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(_body: Node2D) -> void:
 	get_tree().reload_current_scene.call_deferred()
+
+func half_width() -> float:
+	return texture.get_width() * sprite.scale.x * scale.x / 2.0
+
+func crumble() -> void:
+	if ruined or ruins.is_empty():
+		return
+	ruined = true
+
+	var old_height := texture.get_height()
+	texture = ruins.pick_random()
+	sprite.texture = texture
+
+	var move := ((old_height - texture.get_height()) * sprite.scale.y / 2.0 - ruin_lift) * scale.y
+	position.y += -move if sprite.flip_v else move
+
+	shape.shape.size = texture.get_size() * sprite.scale * Vector2(0.8, 0.96)
+
+	for splash in splashes:
+		splash.queue_free()
+	splashes.clear()
+	if not sprite.flip_v and splash_sheet:
+		add_splash()

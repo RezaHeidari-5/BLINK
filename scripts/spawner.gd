@@ -13,6 +13,9 @@ extends Node2D
 @export var max_speed := 400.0
 @export var acceleration := 30.0
 
+@export var ruins_a: Dictionary[Texture2D, Texture2D] = {}
+@export var ruins_b: Dictionary[Texture2D, Texture2D] = {}
+
 var start_speed = 0.0
 var last: Node2D
 var last_half := 0.0
@@ -55,6 +58,9 @@ func spawn() -> void:
 	obstacle.scale = Vector2(size, size)
 	obstacle.position = Vector2(screen.x + 50.0 + width / 2.0, y)
 	sprite.flip_v = on_top
+
+	obstacle.ruins = [ruins_a.get(texture), ruins_b.get(texture)].filter(func(t): return t != null)
+
 	add_child(obstacle)
 	last = obstacle
 	last_half = width / 2.0
