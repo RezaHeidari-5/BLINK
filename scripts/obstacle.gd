@@ -109,7 +109,6 @@ func crumble() -> void:
 	splashes.clear()
 
 	var left: float = -(full_size.x if ruins.size() == 1 else widths[0] + widths[1]) / 2.0
-	var side := -1.0 if sprite.flip_v else 1.0
 
 	for i in ruins.size():
 		var tex: Texture2D = ruins[i]
@@ -118,9 +117,10 @@ func crumble() -> void:
 		var piece = Sprite2D.new()
 		piece.texture = tex
 		piece.scale = Vector2(k,k)
-		piece.flip_v = sprite.flip_v
-		var y: float = full_size.y / 2.0 - ruin_lift - tex.get_height() * k / 2.0
-		piece.position = Vector2(left + widths[i] / 2.0, side * y)
+		piece.flip_v = false
+		var floor_y: float = (get_viewport_rect().size.y - position.y) / scale.y
+		var y: float = floor_y + get_parent().sink - ruin_lift - tex.get_height() * k / 2.0
+		piece.position = Vector2(left + widths[i] / 2.0, y)
 		add_child(piece)
 
 		var box := CollisionShape2D.new()
@@ -129,7 +129,7 @@ func crumble() -> void:
 		box.position = piece.position
 		add_child(box)
 
-		if not sprite.flip_v and splash_sheet:
+		if splash_sheet:
 			add_splashes(tex, k, piece.position)
 		
 		left += widths[i]
