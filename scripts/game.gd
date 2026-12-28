@@ -91,8 +91,18 @@ func game_over() -> void:
 		save.set_value("score", "best", best)
 		save.save(SAVE_PATH)
 
+	var main_font: Font = score_label.get_theme_font("font")
+	faces = [main_font, ThemeDB.fallback_font]
+	for slant in [-0.5, 0.5]:
+		var variation := FontVariation.new()
+		variation.base_font = main_font
+		variation.variation_transform = Transform2D(Vector2(1, slant), Vector2(0, 1), Vector2.ZERO)
+		variation.variation_embolden = 1.0
+		faces.append(variation)
+
 	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.02, 0.06, 0.75)
+	shade.color = Color.BLACK
+	shade.modulate.a = 0.0
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 
@@ -100,17 +110,22 @@ func game_over() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", make_box(Color("0d1026"), RED))
-	center.add_child(panel)
-
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("seperation", 24)
+	box.add_theme_constant_override("seperation", 48)
 	center.add_child(box)
 
-	title = make_label(TITLE, 56)
-	title.add_theme_color_override("font_color", RED)
+	title = make_label(TITLE, 64)
+	title.custom_minimum_size = Vector2(1100, 100)
+	title.add_theme_color_override("font_color", Color.BLACK)
 	box.add_child(title)
+
+	ghosts.clear()
+	for i in 4:
+		var ghost := make_label(TITLE, 64)
+		ghost.show_behind_parent = true
+		title.add_child(ghost)
+		ghost.size = title.custom_minimum_size
+		ghosts.append(ghost)
 
 	for color in [Color("00e5ff"), Color("ff00aa")]:
 		var ghost := make_label(TITLE, 56)
@@ -120,37 +135,36 @@ func game_over() -> void:
 		ghost.size = title.get_minimum_size()
 		ghosts.append(ghost)
 
-	box.add_child(make_label(QUIPS.pick_random(), 18))
-	var score_line := make_label("SCORE 0", 32)
-	box.add_child(score_line)
-
-	var best_line := make_label("BEST %d" % best, 24)
+	var quip := make_label(QUIPS.pick_random(), 20)
+	var score_line := make_label("SCORE %d" % final, 36)
+	var best_line := make_label("BEST %d" % best, 28)
 	if new_best:
 		best_line.text = "* NEW BEST! *"
 		best_line.add_theme_color_override("font_color", GOLD)
-	box.add_child(best_line)
 
 	var button := Button.new()
 	button.text = "FLY AGAIN"
+	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.add_theme_font_size_override("font_size", 28)
 	button.add_theme_stylebox_override("normal", make_box(Color("1c2250"), Color("5a6a99")))
-	button.add_theme_stylebox_override("hover", make_box(Color("263478"), GOLD))
+	button.add_theme_stylebox_override("hover", make_box(Color("2b3478"), GOLD))
 	button.add_theme_stylebox_override("focus", make_box(Color(0, 0, 0, 0), GOLD))
 	button.disabled = true
 	button.pressed.connect(restart)
-	box.add_child(button)
 
-	center.pivot_offset = Vector2(640, 360)
-	center.scale = Vector2(1.6, 1.6)
-	center.modulate.a = 0.0
+	for item in [quip, score_line, best_line, button]:
+		box.add_child(item)
+
 	var tween := create_tween()
-	tween.tween_property(center, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK)
-	tween.parallel().tween_property(center, "modulate:a", 1.0, 0.2)
-	tween.tween_method(
-		func(v: float): score_line.text = "SCORE %d" % int(v), 0.0, float(final), 0.8
-	)
+	for item in [title, quip, score_line, best_line, button]:
+		item.modulate.a = 0.0
+	tween.tween_property(shade, "modulate:a", 1.0, 0.8)
+	tween.tween_property(title, "modulate:a", 1.0, 0.1)
+	tween.tween_interval(0.5)
+	for item in [quip, score_line, best_line, button]:
+		tween.tween_property(item, "modulate:a", 1.0, 0.4)
 
-	await get_tree().create_timer(0.8).timeout
+	await tween.finished
 	button.disabled = false
 	button.grab_focus()
 
