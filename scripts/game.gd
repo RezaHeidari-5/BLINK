@@ -51,7 +51,10 @@ func game_over() -> void:
 	box.add_theme_constant_override("seperation", 20)
 	center.add_child(box)
 
-	box.add_child(make_label("THE STORM WON", 64))
+	var title := make_label("THE STORM WON", 64)
+	title.add_theme_color_override("font_color", Color("e03b3b"))
+	box.add_child(title)
+
 	box.add_child(make_label("Score: %d" % int(score), 32))
 	box.add_child(make_label("Best: %d" % best, 32))
 

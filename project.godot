@@ -26,6 +26,7 @@ window/stretch/mode="canvas_items"
 [gui]
 
 common/auto_focus_strategy=1
+theme/custom_font="uid://cgsj7oqg85rs"
 
 [input]
 
