@@ -13,12 +13,17 @@ void fragment() {
     uv.x += sin(SCREEN_UV.y * 25.0 + TIME * 3.0) * 0.008 * water * water;
     uv.y += cos(SCREEN_UV.x * 20.0 + TIME * 2.0) * 0.008 * water * water;
 
-    vec2 gird = UV * vec2(16.0, 9.0);
-    vec2 cell = floor(gird);
-    vec2 local = fract(gird) - 0.5;
-    float size = 0.15 + 0.3 * random(cell + 7.0);
-    float drop = step(1.0 - water * 0.6, random(cell)) * smoothstep(size, size * 0.6, length(local));
-    uv -= local * drop * 0.05;
+    float drop = 0.0;
+    for (int i = 0; i < 45; i++) {
+        float n = float(i);
+        vec2 center = vec2(random(vec2(n, 1.0)), random(vec2(n, 2.0)));
+        float size = 0.15 + 0.35 * random(vec2(n, 3.0));
+        vec2 d = (UV - center) * vec2(16.0, 9.0);
+        float inside = smoothstep(size, size * 0.6, length(d));
+        inside *= step(n + 1.0, water * 45.0);
+        uv -= d * inside * 0.05;
+        drop = max(drop, inside);
+    }
 
     vec2 spread = SCREEN_PIXEL_SIZE * water * water * 7.0;
     vec3 color = vec3(0.0);
