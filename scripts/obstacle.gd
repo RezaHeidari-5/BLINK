@@ -134,7 +134,7 @@ func crumble() -> void:
 		box.position = piece.position
 		add_child(box)
 
-		if splash_sheet and not piece.flip_v1:
+		if splash_sheet and not piece.flip_v:
 			add_splashes(tex, k, piece.position)
 		
 		left += widths[i]
