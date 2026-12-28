@@ -22,6 +22,7 @@ var milestone := 50
 var score_label: Label
 var title: Label
 var ghosts: Array[Label] = []
+var faces: Array[Font] = []
 
 func _ready() -> void:
 	add_to_group("game")
@@ -55,23 +56,26 @@ func _process(delta: float) -> void:
 		tween.tween_property(score_label, "modulate", Color.WHITE, 0.8)
 
 func glitch() -> void:
-	if title == null:
+	if title == null or randf() < 0.4:
 		return
-	var burst := randf() < 0.08
-	var strengh = 18.0 if burst else 3.0
+	var burst := randf() < 0.3
 
-	for i in ghosts.size():
-		var direction := -1.0 if i == 0 else 1.0
-		ghosts[i].position = Vector2(direction * randf() * strengh, randf_range(-2, 2))
-
-	var text = TITLE
-	if burst:
+	var text := TITLE
+	for i in (4 if burst else 1):
 		var at := randi() % text.length()
-		text[at] = "#%$@!?".substr(randi() % 6, 1)
-	title.text = text
-	for ghost in ghosts:
-		ghost.text = text
+		text[at] = "#%&@!?X/"[randi() % 8]
+	
+	title.text = text if burst else TITLE
+	title.add_theme_font_override("font", faces.pick_random() if burst else faces[0])
 
+	for ghost in ghosts:
+		var reach := 60.0 if burst else 10.0
+		ghost.position = Vector2(randf_range(-reach, reach), randf_range(-reach, reach) * 0.3)
+		ghost.text = text
+		ghost.add_theme_font_override("font", faces.pick_random())
+		var color := Color.from_hsv(randf(), 0.9, 1.0)
+		ghost.add_theme_color_override("font_color", color)
+	
 func game_over() -> void:
 	if over:
 		return
