@@ -1,12 +1,27 @@
 extends CanvasLayer
 
 const SAVE_PATH := "user://save.cfg"
+const TITLE := "THE STORM WON"
+const RED := Color("e03b3b")
+const GOLD := Color("ffd166")
+const QUIPS := [
+	"Should've blinked",
+	"Pillar: 1 Bird: 0",
+	"Eyes wide shut",
+	"That was a wall",
+	"The rain sends regards",
+]
+
+@export var points_per_second := 4.0
 
 var score := 0.0
 var best := 0
 var over := false
+var milestone := 50
 
 var score_label: Label
+var title: Label
+var ghosts: Array[Label] = []
 
 func _ready() -> void:
 	add_to_group("game")
@@ -18,28 +33,62 @@ func _ready() -> void:
 		best = save.get_value("score", "best", 0)
 
 	score_label = make_label("0", 40)
-	score_label.position = Vector2(600, 20)
+	score_label.size = Vector2(1280, 50)
+	score_label.position = Vector2(0, 24)
+	score_label.pivot_offset = Vector2(640, 25)
 	add_child(score_label)
 
 func _process(delta: float) -> void:
-	if not over:
-		score += delta * 10.0
-		score_label.text = str(int(score))
+	if over:
+		glitch()
+		return
+
+	score += delta * points_per_second
+	score_label.text = str(int(score))
+
+	if score >= milestone:
+		milestone += 50
+		score_label.scale = Vector2(1.8, 1.8)
+		score_label.modulate = GOLD
+		var tween := create_tween().set_parallel()
+		tween.tween_property(score_label, "scale", Vector2.ONE, 0.5)
+		tween.tween_property(score_label, "modulate", Color.WHITE, 0.8)
+
+func glitch() -> void:
+	if title == null:
+		return
+	var burst := randf() < 0.08
+	var strengh = 18.0 if burst else 3.0
+
+	for i in ghosts.size():
+		var direction := -1.0 if i == 0 else 1.0
+		ghosts[i].position = Vector2(direction * randf() * strengh, randf_range(-2, 2))
+
+	var text = TITLE
+	if burst:
+		var at := randi() % text.length()
+		text[at] = "#%$@!?".substr(randi() % 6, 1)
+	title.text = text
+	for ghost in ghosts:
+		ghost.text = text
 
 func game_over() -> void:
 	if over:
 		return
 	over = true
 	get_tree().paused = true
+	score_label.hide()
 
-	if int(score) > best:
-		best = int(score)
+	var final := int(score)
+	var new_best := final > best
+	if new_best:
+		best = final
 		var save := ConfigFile.new()
 		save.set_value("score", "best", best)
 		save.save(SAVE_PATH)
 
 	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.03, 0.08, 0.8)
+	shade.color = Color(0.02, 0.02, 0.06, 0.75)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
 
@@ -47,31 +96,71 @@ func game_over() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
 
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", make_box(Color("0d1026"), RED))
+	center.add_child(panel)
+
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("seperation", 20)
+	box.add_theme_constant_override("seperation", 24)
 	center.add_child(box)
 
-	var title := make_label("THE STORM WON", 64)
-	title.add_theme_color_override("font_color", Color("e03b3b"))
+	title = make_label(TITLE, 56)
+	title.add_theme_color_override("font_color", RED)
 	box.add_child(title)
 
-	box.add_child(make_label("Score: %d" % int(score), 32))
-	box.add_child(make_label("Best: %d" % best, 32))
+	for color in [Color("00e5ff"), Color("ff00aa")]:
+		var ghost := make_label(TITLE, 56)
+		ghost.add_theme_color_override("font_color", color)
+		ghost.show_behind_parent = true
+		title.add_child(ghost)
+		ghost.size = title.get_minimum_size()
+		ghosts.append(ghost)
+
+	box.add_child(make_label(QUIPS.pick_random(), 18))
+	var score_line := make_label("SCORE 0", 32)
+	box.add_child(score_line)
+
+	var best_line := make_label("BEST %d" % best, 24)
+	if new_best:
+		best_line.text = "* NEW BEST! *"
+		best_line.add_theme_color_override("font_color", GOLD)
+	box.add_child(best_line)
 
 	var button := Button.new()
-	button.text = "Fly again"
-	button.add_theme_font_size_override("font_size", 32)
+	button.text = "FLY AGAIN"
+	button.add_theme_font_size_override("font_size", 28)
+	button.add_theme_stylebox_override("normal", make_box(Color("1c2250"), Color("5a6a99")))
+	button.add_theme_stylebox_override("hover", make_box(Color("263478"), GOLD))
+	button.add_theme_stylebox_override("focus", make_box(Color(0, 0, 0, 0), GOLD))
 	button.disabled = true
 	button.pressed.connect(restart)
 	box.add_child(button)
 
-	await get_tree().create_timer(0.6).timeout
+	center.pivot_offset = Vector2(640, 360)
+	center.scale = Vector2(1.6, 1.6)
+	center.modulate.a = 0.0
+	var tween := create_tween()
+	tween.tween_property(center, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK)
+	tween.parallel().tween_property(center, "modulate:a", 1.0, 0.2)
+	tween.tween_method(
+		func(v: float): score_line.text = "SCORE %d" % int(v), 0.0, float(final), 0.8
+	)
+
+	await get_tree().create_timer(0.8).timeout
 	button.disabled = false
 	button.grab_focus()
 
 func restart() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+func make_box(fill: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.border_color = border
+	style.set_border_width_all(6)
+	style.set_content_margin_all(28)
+	return style
 
 func make_label(text: String, size: int) -> Label:
 	var label := Label.new()
