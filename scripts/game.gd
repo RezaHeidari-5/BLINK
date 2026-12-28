@@ -70,7 +70,10 @@ func glitch() -> void:
 
 	for ghost in ghosts:
 		var reach := 60.0 if burst else 10.0
-		ghost.position = Vector2(randf_range(-reach, reach), randf_range(-reach, reach) * 0.3)
+		var reach_y = 90.0 if burst else 16.0
+		ghost.position = Vector2(randf_range(-reach, reach), randf_range(-reach_y, reach_y))
+		ghost.pivot_offset = ghost.size / 2.0
+		ghost.scale.y = randf_range(0.4, 2.2) if burst else 1.0
 		ghost.text = text
 		ghost.add_theme_font_override("font", faces.pick_random())
 		var color := Color.from_hsv(randf(), 0.9, 1.0)
