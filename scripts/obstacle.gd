@@ -76,7 +76,7 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 func _on_body_entered(_body: Node2D) -> void:
-	get_tree().reload_current_scene.call_deferred()
+	get_tree().call_group.call_deferred("game", "game_over")
 
 func half_width() -> float:
 	return texture.get_width() * sprite.scale.x * scale.x / 2.0
