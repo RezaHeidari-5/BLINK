@@ -63,7 +63,6 @@ func _ready() -> void:
 
 	play_button = make_button("PLAY", main_box)
 	play_button.pressed.connect(func(): get_tree().change_scene_to_file(GAME_SCENE))
-	make_button("OPTION", main_box).pressed.connect(show_options)
 	make_button("CREDITS", main_box).pressed.connect(show_credits)
 	play_button.grab_focus()
 
@@ -164,31 +163,6 @@ func close_panel() -> void:
 		panel = null
 	main_box.show()
 	play_button.grab_focus()
-
-func show_options() -> void:
-	
-	var box := open_panel("OPTIONS")
-
-	box.add_child(make_label("VOLUME", 16))
-	var slider := HSlider.new()
-	slider.max_value = 1.0
-	slider.step = 0.1
-	slider.custom_minimum_size = Vector2(360, 24)
-	slider.value = config.get_value("settings", "volume", 1.0)
-	slider.value_changed.connect(func(v: float):
-		config.set_value("settings", "volume", v)
-		AudioServer.set_bus_volume_linear(0, v))
-	box.add_child(slider)
-
-	var calm := CheckButton.new()
-	calm.text = "Reduce flashing"
-	calm.add_theme_font_size_override("font_size", 14)
-	calm.button_pressed = config.get_value("settings", "reduce_flashing", false)
-	calm.toggled.connect(func(on: bool):
-		config.set_value("settings", "reduce_flashing", on))
-	box.add_child(calm)
-
-	add_back(box)
 
 func show_credits() -> void:
 	main_box.hide()
