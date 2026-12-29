@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dy7p3pfabgv30" path="res://scripts/rain.gd" id="2_nvrrj"]
 [ext_resource type="Texture2D" uid="uid://b2kla4klev45a" path="res://assets/effects/rain-32px_strip16.png" id="3_f4111"]
 [ext_resource type="Script" uid="uid://b6aqjjj40gyxk" path="res://scripts/menu.gd" id="4_nvrrj"]
+[ext_resource type="Texture2D" uid="uid://ccyapc1de2672" path="res://assets/fonts/Untitled design.png" id="5_a3sb7"]
+[ext_resource type="Texture2D" uid="uid://b4vw5ehmr65bd" path="res://assets/fonts/Untitled design (1).png" id="6_ykjm8"]
 
 [node name="Menu" type="Node2D" unique_id=1589917571]
 
@@ -21,3 +23,5 @@ sheet = ExtResource("3_f4111")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=681053698]
 script = ExtResource("4_nvrrj")
+logo_open = ExtResource("5_a3sb7")
+logo_close = ExtResource("6_ykjm8")

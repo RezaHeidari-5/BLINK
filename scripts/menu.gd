@@ -70,7 +70,7 @@ func _ready() -> void:
 func add_logo() -> void:
 	var logo := Sprite2D.new()
 	logo.texture = logo_open
-	logo.scale = Vector2(8, 8)
+	logo.scale = Vector2(0.15, 0.15)
 	logo.position = Vector2(640, 190)
 	logo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(logo)
