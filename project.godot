@@ -15,6 +15,10 @@ run/main_scene="uid://bmvhweut67cbw"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+RainAudio="*uid://ucmxm2lggv3l"
+
 [display]
 
 window/size/viewport_width=1280

@@ -26,7 +26,6 @@
 [ext_resource type="Texture2D" uid="uid://b7815xefut42m" path="res://assets/obstacles/mossy/06_rubble_mossy.png" id="14_r4lks"]
 [ext_resource type="Texture2D" uid="uid://36i6kcaa7hiq" path="res://assets/obstacles/mossy/09_column_stump_broken_mossy.png" id="15_pg34l"]
 [ext_resource type="Texture2D" uid="uid://cot6uo8gvn7kg" path="res://assets/obstacles/mossy/10_column_fallen_mossy.png" id="16_m4h2d"]
-[ext_resource type="AudioStream" uid="uid://dk582u1igxtma" path="res://assets/audio/rain.wav" id="27_0bhws"]
 [ext_resource type="Script" uid="uid://0q4a8mgi77t8" path="res://scripts/vision_manager.gd" id="28_7nlll"]
 [ext_resource type="Texture2D" uid="uid://bjwj7hjpl4re" path="res://assets/sprites/bar/bar_empty.png" id="28_i7in8"]
 [ext_resource type="Texture2D" uid="uid://bws84fw124lg4" path="res://assets/sprites/bar/bar_blue_fill.png" id="29_rofvo"]
@@ -81,11 +80,6 @@ script = ExtResource("3_k2fmo")
 [node name="Rain" type="Node2D" parent="." unique_id=602380836]
 script = ExtResource("12_blune")
 sheet = ExtResource("13_th5th")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=905816834]
-stream = ExtResource("27_0bhws")
-volume_db = -8.0
-autoplay = true
 
 [node name="VisionManager" type="Node" parent="." unique_id=719217611 node_paths=PackedStringArray("overlay", "bar")]
 script = ExtResource("28_7nlll")
