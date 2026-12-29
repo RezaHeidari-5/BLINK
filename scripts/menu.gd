@@ -3,22 +3,39 @@ extends CanvasLayer
 const SETTINGS := "user://settings.cfg"
 const GAME_SCENE := "res://scenes/main/main.tscn"
 const GOLD := Color("ffd166")
-const CREDITS := """ART
+const CREDITS := """<<<ART>>>
+
 BLINK text ---> Me
+
 Bird ---> inmenus (itch.io)
+
 Obstacles ---> Asset Alchemist (itch.io)
+
 Background ---> Pixel-boy (tyrbo.ai)
+
 Bar --> adwitr (itch.io)
+
 Rain / Thunder ---> spritepilot.com
 
-SOUND
+----------------------------------------
+
+<<<SOUND>>>
+
 Rain ---> gingerleegalaxy_1 (pixaboy.com)
+
 Rain Splash --->  bobkingg (itch.io)
+
 Rubble ---> freeeverythingxx / dragon-studio (pixaboy.com)
+
 Thunder ---> hiqeui / pwlpl / universfield / chrysalyn / freesound_community (pixaboy.com)
 
-FONT
+----------------------------------------
+
+<<<FONT>>>
+
 Press Start 2P (font.google.com)
+
+----------------------------------------
 
 Made with Godot (also blood and sweat)"""
 
@@ -196,8 +213,6 @@ func show_credits() -> void:
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_theme_constant_override("separation", 20)
 	center.add_child(box)
-
-	box.add_child(make_label("CREDITS", 28))
 
 	var credits_label := make_label(CREDITS, 14)
 	credits_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
