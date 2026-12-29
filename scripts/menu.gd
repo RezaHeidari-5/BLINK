@@ -71,7 +71,7 @@ func add_logo() -> void:
 	logo.texture = logo_open
 	logo.scale = Vector2(0.15, 0.15)
 	logo.position = Vector2(640, 190)
-	logo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	logo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 	add_child(logo)
 
 	var bob := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
