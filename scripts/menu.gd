@@ -28,6 +28,7 @@ Made with Godot (also blood and sweat)"""
 var config := ConfigFile.new()
 var main_box: VBoxContainer
 var panel: CenterContainer
+var credits_overlay: Control
 var play_button: Button
 
 func _ready() -> void:
@@ -138,11 +139,17 @@ func add_back(box: VBoxContainer) -> void:
 
 func close_panel() -> void:
 	config.save(SETTINGS)
-	panel.queue_free()
+	if is_instance_valid(credits_overlay):
+		credits_overlay.queue_free()
+		credits_overlay = null
+	if is_instance_valid(panel):
+		panel.queue_free()
+		panel = null
 	main_box.show()
 	play_button.grab_focus()
 
 func show_options() -> void:
+	
 	var box := open_panel("OPTIONS")
 
 	box.add_child(make_label("VOLUME", 16))
@@ -167,9 +174,43 @@ func show_options() -> void:
 	add_back(box)
 
 func show_credits() -> void:
-	var box := open_panel("CREDITS")
-	box.add_child(make_label(CREDITS, 14))
-	add_back(box)
+	main_box.hide()
+
+	var overlay := Control.new()
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(overlay)
+	credits_overlay = overlay
+
+	var bg := ColorRect.new()
+	bg.color = Color.BLACK
+	bg.modulate.a = 0.0
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(bg)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.modulate.a = 0.0
+	overlay.add_child(center)
+
+	var box := VBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 20)
+	center.add_child(box)
+
+	box.add_child(make_label("CREDITS", 28))
+
+	var credits_label := make_label(CREDITS, 14)
+	credits_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(credits_label)
+
+	var back := make_button("BACK", box)
+	back.custom_minimum_size.y = 56
+	back.pressed.connect(close_panel)
+	back.grab_focus()
+
+	var tween := create_tween()
+	tween.tween_property(bg, "modulate:a", 1.0, 0.45)
+	tween.tween_property(center, "modulate:a", 1.0, 0.35)
 
 func make_label(text: String, size: int) -> Label:
 	var label := Label.new()
