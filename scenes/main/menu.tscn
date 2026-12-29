@@ -1,11 +1,19 @@
 [gd_scene format=3 uid="uid://bmvhweut67cbw"]
 
 [ext_resource type="Texture2D" uid="uid://cgomf3j45hrw7" path="res://assets/backgrounds/backgrounds/33.png" id="1_dqugj"]
+[ext_resource type="Script" uid="uid://bh15pv2gfwspf" path="res://scripts/lightning.gd" id="2_jbjfv"]
 [ext_resource type="Script" uid="uid://dy7p3pfabgv30" path="res://scripts/rain.gd" id="2_nvrrj"]
 [ext_resource type="Texture2D" uid="uid://b2kla4klev45a" path="res://assets/effects/rain-32px_strip16.png" id="3_f4111"]
+[ext_resource type="Texture2D" uid="uid://dmjbsas3yxsx6" path="res://assets/effects/lightning-32px_strip9.png" id="3_jqdfl"]
+[ext_resource type="AudioStream" uid="uid://cvh1jepv8e8um" path="res://assets/audio/bolt 1.wav" id="4_4kai5"]
 [ext_resource type="Script" uid="uid://b6aqjjj40gyxk" path="res://scripts/menu.gd" id="4_nvrrj"]
 [ext_resource type="Texture2D" uid="uid://ccyapc1de2672" path="res://assets/fonts/Untitled design.png" id="5_a3sb7"]
+[ext_resource type="AudioStream" uid="uid://betg7k5lt75cy" path="res://assets/audio/bolt 2.wav" id="5_rqwdh"]
+[ext_resource type="AudioStream" uid="uid://gsml2rmnbwvt" path="res://assets/audio/bolt 3.wav" id="6_33gqo"]
 [ext_resource type="Texture2D" uid="uid://b4vw5ehmr65bd" path="res://assets/fonts/Untitled design (1).png" id="6_ykjm8"]
+[ext_resource type="AudioStream" uid="uid://ofq30uqvgi1v" path="res://assets/audio/bolt 4.wav" id="7_l4705"]
+[ext_resource type="AudioStream" uid="uid://dmjxsbbc5bnnj" path="res://assets/audio/bolt 5.mp3" id="8_mi7f2"]
+[ext_resource type="AudioStream" uid="uid://bbrq2lvc71x15" path="res://assets/audio/bolt 6.wav" id="9_howvy"]
 
 [node name="Menu" type="Node2D" unique_id=1589917571]
 
@@ -13,6 +21,12 @@
 scale = Vector2(9.343065, 8.089888)
 texture = ExtResource("1_dqugj")
 centered = false
+
+[node name="Lightning" type="Node2D" parent="." unique_id=19605584 node_paths=PackedStringArray("night")]
+script = ExtResource("2_jbjfv")
+sheet = ExtResource("3_jqdfl")
+thunder = Array[AudioStream]([ExtResource("4_4kai5"), ExtResource("5_rqwdh"), ExtResource("6_33gqo"), ExtResource("7_l4705"), ExtResource("8_mi7f2"), ExtResource("9_howvy")])
+night = NodePath("../Night")
 
 [node name="Night" type="CanvasModulate" parent="." unique_id=967119933]
 color = Color(0.3529412, 0.41568628, 0.6, 1)
