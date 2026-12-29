@@ -3,7 +3,24 @@ extends CanvasLayer
 const SETTINGS := "user://settings.cfg"
 const GAME_SCENE := "res://scenes/main/main.tscn"
 const GOLD := Color("ffd166")
-const CREDITS := "Game: Reza \n \nArt: (ima insert the links or idk refrences later) \n \nSound: (again, i'll add later mate) \n \nFont: (ts was google fonts i think) \n \nMade with Godot"
+const CREDITS := """ART
+BLINK text ---> Me
+Bird ---> inmenus (itch.io)
+Obstacles ---> Asset Alchemist (itch.io)
+Background ---> Pixel-boy (tyrbo.ai)
+Bar --> adwitr (itch.io)
+Rain / Thunder ---> spritepilot.com
+
+SOUND
+Rain ---> gingerleegalaxy_1 (pixaboy.com)
+Rain Splash --->  bobkingg (itch.io)
+Rubble ---> freeeverythingxx / dragon-studio (pixaboy.com)
+Thunder ---> hiqeui / pwlpl / universfield / chrysalyn / freesound_community (pixaboy.com)
+
+FONT
+Press Start 2P (font.google.com)
+
+Made with Godot (also blood and sweat)"""
 
 @export var logo_open: Texture2D
 @export var logo_close: Texture2D
