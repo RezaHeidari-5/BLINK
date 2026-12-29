@@ -38,7 +38,7 @@ func _ready() -> void:
 	score_label.position = Vector2(0, 24)
 	score_label.pivot_offset = Vector2(640, 25)
 
-	score_label.add_theme_color_override("font_shadow_color", RED)
+	score_label.add_theme_color_override("font_shadow_color", Color("5a6a99"))
 	score_label.add_theme_constant_override("shadow_offset_x", 5)
 	score_label.add_theme_constant_override("shadow_offset_y", 5)
 
@@ -123,6 +123,9 @@ func game_over() -> void:
 	center.add_child(box)
 
 	title = make_label(TITLE, 64)
+	title.add_theme_color_override("font_color", Color.BLACK)
+	title.add_theme_color_override("font_outline_color", Color.WHITE)
+	title.add_theme_constant_override("outline_size", 8)
 	title.custom_minimum_size = Vector2(1100, 220)
 	title.add_theme_color_override("font_color", Color.BLACK)
 	box.add_child(title)
