@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cgomf3j45hrw7" path="res://assets/backgrounds/backgrounds/33.png" id="1_dqugj"]
 [ext_resource type="Script" uid="uid://dy7p3pfabgv30" path="res://scripts/rain.gd" id="2_nvrrj"]
 [ext_resource type="Texture2D" uid="uid://b2kla4klev45a" path="res://assets/effects/rain-32px_strip16.png" id="3_f4111"]
+[ext_resource type="Script" uid="uid://b6aqjjj40gyxk" path="res://scripts/menu.gd" id="4_nvrrj"]
 
 [node name="Menu" type="Node2D" unique_id=1589917571]
 
@@ -17,3 +18,6 @@ color = Color(0.3529412, 0.41568628, 0.6, 1)
 [node name="Rain" type="Node2D" parent="." unique_id=1962013971]
 script = ExtResource("2_nvrrj")
 sheet = ExtResource("3_f4111")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=681053698]
+script = ExtResource("4_nvrrj")

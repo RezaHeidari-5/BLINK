@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="BLINK"
-run/main_scene="uid://w0ef80raf58w"
+run/main_scene="uid://bmvhweut67cbw"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -77,3 +77,68 @@ func make_box(fill: Color, border: Color)-> StyleBoxFlat:
 	style.set_border_width_all(5)
 	style.set_content_margin_all(16)
 	return style
+ 
+func open_panel(title: String) -> VBoxContainer:
+	main_box.hide()
+	panel = CenterContainer.new()
+	panel.position = Vector2(0, 320)
+	panel.size = Vector2(1280, 390)
+	add_child(panel)
+
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel", make_box(Color("0d1026"), Color("7a8cc8")))
+	panel.add_child(frame)
+
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("seperation", 16)
+	frame.add_child(box)
+	box.add_child(make_label(title, 28))
+	return box
+
+func add_back(box: VBoxContainer) -> void:
+	var back := make_button("BACK", box)
+	back.custom_minimum_size.y = 56
+	back.pressed.connect(close_panel)
+	back.grab_focus()
+
+func close_panel() -> void:
+	config.save(SETTINGS)
+	panel.queue_free()
+	main_box.show()
+	play_button.grab_focus()
+
+func show_options() -> void:
+	var box := open_panel("OPTIONS")
+
+	box.add_child(make_label("VOLUME", 16))
+	var slider := HSlider.new()
+	slider.max_value = 1.0
+	slider.step = 0.1
+	slider.custom_minimum_size = Vector2(360, 24)
+	slider.value = config.get_value("settings", "volume", 1.0)
+	slider.value_changed.connect(func(v: float):
+		config.set_value("settings", "volume", v)
+		AudioServer.set_bus_volume_linear(0, v))
+	box.add_child(slider)
+
+	var calm := CheckButton.new()
+	calm.text = "Reduce flashing"
+	calm.add_theme_font_size_override("font_size", 14)
+	calm.button_pressed = config.get_value("settings", "reduce_flashing", false)
+	calm.toggled.connect(func(on: bool):
+		config.set_value("settings", "reduce_flashing", on))
+	box.add_child(calm)
+
+	add_back(box)
+
+func show_credits() -> void:
+	var box := open_panel("CREDITS")
+	box.add_child(make_label(CREDITS, 14))
+	add_back(box)
+
+func make_label(text: String, size: int) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", size)
+	return label
