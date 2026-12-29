@@ -53,20 +53,38 @@ func add_logo() -> void:
 func make_button(text: String, parent: Control) -> Button:
 	var button := Button.new()
 	button.text = text
-	button.custom_minimum_size = Vector2(360, 72)
+	button.custom_minimum_size = Vector2(360, 64)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	button.add_theme_font_size_override("font_size", 26)
+	button.add_theme_font_size_override("font_size", 32)
 
-	var normal := make_box(Color("1c2250"), Color("7a8cc8"))
-	normal.shadow_color = Color("070a1c")
-	normal.shadow_size = 1
-	normal.shadow_offset = Vector2(0, 8)
-	var hover := make_box(Color("b3202e"), GOLD)
-	button.add_theme_stylebox_override("normal", normal)
-	button.add_theme_stylebox_override("hover", hover)
-	button.add_theme_stylebox_override("pressed", hover)
-	button.add_theme_stylebox_override("focus", make_box(Color(0, 0, 0, 0), GOLD))
+	for state in ["normal", "hover", "pressed", "focus"]:
+		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+
+	button.add_theme_color_override("font_outline_color", Color("070a1c"))
+	button.add_theme_constant_override("outline_size", 8)
+	button.add_theme_color_override("font_focus_color", GOLD)
+	button.add_theme_color_override("font_hover_color", GOLD)
+	var shaodw := Label.new()
+	shaodw.text = text
+	shaodw.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	shaodw.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	shaodw.add_theme_font_size_override("font_size", 32)
+	shaodw.add_theme_color_override("font_color", Color("5a6a99"))
+	shaodw.show_behind_parent = true
+	button.add_child(shaodw)
+
+	button.resized.connect(func():
+		button.pivot_offset = button.size / 2.0
+		shaodw.size = button.size
+		shaodw.position = Vector2(5, 6))
+	
+	button.focus_entered.connect(func():
+		button.create_tween().tween_property(button, "scale", Vector2(1.3, 1.3), 0.1))
+	button.focus_exited.connect(func():
+		button.create_tween().tween_property(button, "scale", Vector2.ONE, 0.1))
 	button.mouse_entered.connect(button.grab_focus)
+	button.mouse_exited.connect(button.release_focus)
+
 	parent.add_child(button)
 	return button
 
