@@ -29,9 +29,9 @@
 [ext_resource type="AudioStream" uid="uid://dk582u1igxtma" path="res://assets/audio/rain.wav" id="27_0bhws"]
 [ext_resource type="Script" uid="uid://0q4a8mgi77t8" path="res://scripts/vision_manager.gd" id="28_7nlll"]
 [ext_resource type="Texture2D" uid="uid://bjwj7hjpl4re" path="res://assets/sprites/bar/bar_empty.png" id="28_i7in8"]
-[ext_resource type="Texture2D" uid="uid://cmf7by7p7y3eo" path="res://assets/sprites/bar/bar_blue.png" id="29_gkmcc"]
+[ext_resource type="Texture2D" uid="uid://bws84fw124lg4" path="res://assets/sprites/bar/bar_blue_fill.png" id="29_rofvo"]
 [ext_resource type="Shader" uid="uid://ba7hhp5gatt7o" path="res://shaders/vision.gdshader" id="30_gkmcc"]
-[ext_resource type="Texture2D" uid="uid://dtdlwe88iw5sa" path="res://assets/sprites/bar/bar_red.png" id="30_ii537"]
+[ext_resource type="Texture2D" uid="uid://q2ad5kaqduc4" path="res://assets/sprites/bar/bar_red_fill.png" id="30_tbnf8"]
 [ext_resource type="Script" uid="uid://c6ddiif4wjr5c" path="res://scripts/game.gd" id="33_rofvo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7nlll"]
@@ -91,8 +91,8 @@ autoplay = true
 script = ExtResource("28_7nlll")
 overlay = NodePath("../VisionLayer/Overlay")
 bar = NodePath("../HUD/VisionBar")
-blue_bar = ExtResource("29_gkmcc")
-red_bar = ExtResource("30_ii537")
+blue_bar = ExtResource("29_rofvo")
+red_bar = ExtResource("30_tbnf8")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1958801637]
 layer = 20
@@ -106,7 +106,8 @@ scale = Vector2(5, 5)
 value = 70.0
 fill_mode = 3
 texture_under = ExtResource("28_i7in8")
-texture_progress = ExtResource("29_gkmcc")
+texture_progress = ExtResource("29_rofvo")
+texture_progress_offset = Vector2(1, 8)
 
 [node name="VisionLayer" type="CanvasLayer" parent="." unique_id=623986558]
 layer = 10
@@ -119,3 +120,4 @@ offset_bottom = 720.0
 [node name="Game" type="CanvasLayer" parent="." unique_id=2044095881]
 layer = 30
 script = ExtResource("33_rofvo")
+points_per_second = null

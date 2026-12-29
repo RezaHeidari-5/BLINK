@@ -37,6 +37,11 @@ func _ready() -> void:
 	score_label.size = Vector2(1280, 50)
 	score_label.position = Vector2(0, 24)
 	score_label.pivot_offset = Vector2(640, 25)
+
+	score_label.add_theme_color_override("font_shadow_color", RED)
+	score_label.add_theme_constant_override("shadow_offset_x", 5)
+	score_label.add_theme_constant_override("shadow_offset_y", 5)
+
 	add_child(score_label)
 
 func _process(delta: float) -> void:
@@ -114,11 +119,11 @@ func game_over() -> void:
 	add_child(center)
 
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("seperation", 48)
+	box.add_theme_constant_override("seperation", 44)
 	center.add_child(box)
 
 	title = make_label(TITLE, 64)
-	title.custom_minimum_size = Vector2(1100, 100)
+	title.custom_minimum_size = Vector2(1100, 220)
 	title.add_theme_color_override("font_color", Color.BLACK)
 	box.add_child(title)
 
@@ -146,12 +151,27 @@ func game_over() -> void:
 		best_line.add_theme_color_override("font_color", GOLD)
 
 	var button := Button.new()
-	button.text = "FLY AGAIN"
+	button.text = "> FLY AGAIN <"
+	button.custom_minimum_size = Vector2(460, 90)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.add_theme_font_size_override("font_size", 28)
-	button.add_theme_stylebox_override("normal", make_box(Color("1c2250"), Color("5a6a99")))
-	button.add_theme_stylebox_override("hover", make_box(Color("2b3478"), GOLD))
-	button.add_theme_stylebox_override("focus", make_box(Color(0, 0, 0, 0), GOLD))
+	button.add_theme_color_override("font_disables_color", Color.WHITE)
+
+	var normal := make_box(Color("b3202e"), GOLD)
+	normal.shadow_color = Color("4a0a14")
+	normal.shadow_size = 1
+	normal.shadow_offset = Vector2(0, 10)
+	var hover := normal.duplicate()
+	hover.bg_color = Color("e03b3b")
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("disabled", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
+	var glow = create_tween().set_loops()
+	glow.tween_property(normal, "border_color", Color.WHITE, 0.5)
+	glow.tween_property(normal, "border_color", GOLD, 0.5)
+
 	button.disabled = true
 	button.pressed.connect(restart)
 
@@ -188,4 +208,5 @@ func make_label(text: String, size: int) -> Label:
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", size)
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return label
