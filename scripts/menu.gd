@@ -66,6 +66,22 @@ func _ready() -> void:
 	make_button("CREDITS", main_box).pressed.connect(show_credits)
 	play_button.grab_focus()
 
+	var tutorial := make_label(
+		"WASD or arrow keys to fly. Dodge the ruins. \n \n"
+		+ "Hold ENTER or LEFT CLICK to shut your eyes and drain water. \n \n"
+		+ "If the bar fills up, eyes stay shut until water completely drains.", 14)
+	tutorial.position = Vector2(0, 590)
+	tutorial.size = Vector2(1280, 90)
+	tutorial.add_theme_color_override("font_outline_color", Color("070a1c"))
+	tutorial.add_theme_constant_override("ouline_size", 6)
+	add_child(tutorial)
+
+	var warning := make_label("Warning: contains flashing lights", 10)
+	warning.position = Vector2(0, 695)
+	warning.size = Vector2(1280, 20)
+	warning.add_theme_color_override("font_color", GOLD)
+	add_child(warning)
+
 func add_logo() -> void:
 	var logo := Sprite2D.new()
 	logo.texture = logo_open
