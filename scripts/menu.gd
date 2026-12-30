@@ -15,7 +15,7 @@ Background ---> Pixel-boy (tyrbo.ai)
 
 Bar --> adwitr (itch.io)
 
-Rain / Thunder ---> spritepilot.com
+Rain / Thunder / Wind ---> spritepilot.com
 
 ----------------------------------------
 
