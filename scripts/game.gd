@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 const SAVE_PATH := "user://save.cfg"
+const MENU := preload("res://scripts/menu.gd")
 const TITLE := "THE STORM WON"
 const RED := Color("e03b3b")
 const GOLD := Color("ffd166")
@@ -153,33 +154,13 @@ func game_over() -> void:
 		best_line.text = "* NEW BEST! *"
 		best_line.add_theme_color_override("font_color", GOLD)
 
-	var button := Button.new()
-	button.text = "> FLY AGAIN <"
-	button.custom_minimum_size = Vector2(460, 90)
-	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	button.add_theme_font_size_override("font_size", 28)
-	button.add_theme_color_override("font_disables_color", Color.WHITE)
-
-	var normal := make_box(Color("b3202e"), GOLD)
-	normal.shadow_color = Color("4a0a14")
-	normal.shadow_size = 1
-	normal.shadow_offset = Vector2(0, 10)
-	var hover := normal.duplicate()
-	hover.bg_color = Color("e03b3b")
-	button.add_theme_stylebox_override("normal", normal)
-	button.add_theme_stylebox_override("disabled", normal)
-	button.add_theme_stylebox_override("hover", hover)
-	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-
-	var glow = create_tween().set_loops()
-	glow.tween_property(normal, "border_color", Color.WHITE, 0.5)
-	glow.tween_property(normal, "border_color", GOLD, 0.5)
-
+	for item in [quip, score_line, best_line]:
+		box.add_child(item)
+	
+	var button := MENU.make_button("FLY AGAIN", box)
+	button.add_theme_color_override("font_disabled_color", Color.WHITE)
 	button.disabled = true
 	button.pressed.connect(restart)
-
-	for item in [quip, score_line, best_line, button]:
-		box.add_child(item)
 
 	var tween := create_tween()
 	for item in [title, quip, score_line, best_line, button]:
@@ -197,14 +178,6 @@ func game_over() -> void:
 func restart() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
-
-func make_box(fill: Color, border: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = fill
-	style.border_color = border
-	style.set_border_width_all(6)
-	style.set_content_margin_all(28)
-	return style
 
 func make_label(text: String, size: int) -> Label:
 	var label := Label.new()

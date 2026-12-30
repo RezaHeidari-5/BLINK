@@ -84,14 +84,14 @@ func add_logo() -> void:
 	wink.tween_interval(0.15)
 	wink.tween_callback(func(): logo.texture = logo_open)
 
-func make_button(text: String, parent: Control) -> Button:
+static func make_button(text: String, parent: Control) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.custom_minimum_size = Vector2(360, 64)
 	button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	button.add_theme_font_size_override("font_size", 32)
 
-	for state in ["normal", "hover", "pressed", "focus"]:
+	for state in ["normal", "hover", "hover_pressed", "pressed", "focus", "disabled"]:
 		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 
 	button.add_theme_color_override("font_outline_color", Color("070a1c"))
