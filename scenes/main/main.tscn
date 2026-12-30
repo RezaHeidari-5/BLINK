@@ -26,6 +26,8 @@
 [ext_resource type="Texture2D" uid="uid://b7815xefut42m" path="res://assets/obstacles/mossy/06_rubble_mossy.png" id="14_r4lks"]
 [ext_resource type="Texture2D" uid="uid://36i6kcaa7hiq" path="res://assets/obstacles/mossy/09_column_stump_broken_mossy.png" id="15_pg34l"]
 [ext_resource type="Texture2D" uid="uid://cot6uo8gvn7kg" path="res://assets/obstacles/mossy/10_column_fallen_mossy.png" id="16_m4h2d"]
+[ext_resource type="Script" uid="uid://bo6v7haqoiugu" path="res://scripts/wind.gd" id="25_tbnf8"]
+[ext_resource type="Texture2D" uid="uid://du52sq8bh75pr" path="res://assets/effects/wind-gust-32px_strip12.png" id="26_r1bmu"]
 [ext_resource type="Script" uid="uid://0q4a8mgi77t8" path="res://scripts/vision_manager.gd" id="28_7nlll"]
 [ext_resource type="Texture2D" uid="uid://bjwj7hjpl4re" path="res://assets/sprites/bar/bar_empty.png" id="28_i7in8"]
 [ext_resource type="Texture2D" uid="uid://bws84fw124lg4" path="res://assets/sprites/bar/bar_blue_fill.png" id="29_rofvo"]
@@ -76,6 +78,11 @@ ExtResource("8_hxu8e"): ExtResource("16_m4h2d")
 [node name="Player" parent="." unique_id=572895736 instance=ExtResource("2_k2fmo")]
 position = Vector2(314, 348)
 script = ExtResource("3_k2fmo")
+
+[node name="Wind" type="Node2D" parent="." unique_id=1690103300 node_paths=PackedStringArray("bird")]
+script = ExtResource("25_tbnf8")
+bird = NodePath("../Player")
+sheet = ExtResource("26_r1bmu")
 
 [node name="Rain" type="Node2D" parent="." unique_id=602380836]
 script = ExtResource("12_blune")
